@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MALLAREDDY University Smart Campus Assistant</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #003366;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 10px;
+        }
+
+        section {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #003366;
+        }
+
+        #chatBox {
+            display: flex;
+            margin-top: 10px;
+        }
+
+        #userInput {
+            flex: 1;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        #sendBtn {
+            padding: 10px 20px;
+            background-color: #003366;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #chatResponse {
+            margin-top: 10px;
+            background-color: #e6f0ff;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        #placementChart {
+            max-width: 500px;
+            margin: 20px auto;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>MALLAREDDY University Smart Campus Assistant</h1>
+    <p>Ask about campus facilities, library, sports, canteens, and departments</p>
+</header>
+
+<main>
+    <section>
+        <h2>About Campus</h2>
+        <p>MALLAREDDY University spans 650 acres with multiple departments, 10 blocks for each department, a library on the 2nd floor of the Emerging Block, sports grounds including a cricket ground, canteens, and excellent infrastructure. Nearly 3500 students study on this campus. The university offers top placements, a vibrant campus life, and promotes research and innovation.</p>
+    </section>
+
+    <section>
+        <h2>Chat with Assistant</h2>
+        <div id="chatBox">
+            <input type="text" id="userInput" placeholder="Ask about campus facilities..." />
+            <button id="sendBtn" onclick="getResponse()">Ask</button>
+        </div>
+        <div id="chatResponse">Hello! You can ask me about library, sports, canteens, departments, student life, or placements.</div>
+    </section>
+
+    <section>
+        <h2>Placement Statistics</h2>
+        <canvas id="placementChart"></canvas>
+    </section>
+</main>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // Chatbot function
+    function getResponse() {
+        const input = document.getElementById('userInput').value.toLowerCase();
+        let response = '';
+
+        if (input.includes('library')) {
+            response = 'The central library, located on the 2nd floor of the Emerging Block, is fully air-conditioned and automated. It houses over 10,000 books, journals, and digital resources. Students enjoy study zones, reference sections, and e-learning facilities for a comprehensive learning experience.';
+        } else if (input.includes('sports') || input.includes('ground') || input.includes('cricket')) {
+            response = 'MALLAREDDY University offers extensive sports facilities including a cricket ground, basketball court, football field, volleyball, and other indoor and outdoor games to promote fitness and teamwork.';
+        } else if (input.includes('canteen') || input.includes('food')) {
+            response = 'The campus has 16 canteens offering a variety of cuisines, hygienic food, and beverages to cater to student needs throughout the day.';
+        } else if (input.includes('department')) {
+            response = 'MALLAREDDY University has multiple departments including Engineering, Medicine, Management, Science, and Humanities, with dedicated blocks and laboratories for each discipline.';
+        } else if (input.includes('placement') || input.includes('job')) {
+            response = 'MALLAREDDY University has excellent placement records with top national and international companies visiting every year. Students receive training, internships, and career guidance to ensure successful employment.';
+        } else if (input.includes('students') || input.includes('population')) {
+            response = 'Nearly 3500 students study at MALLAREDDY University across various programs and disciplines, enjoying a vibrant and collaborative campus life.';
+        } else if (input.includes('research') || input.includes('innovation')) {
+            response = 'The university emphasizes research and innovation, providing labs, funding, and collaboration opportunities for students and faculty to undertake cutting-edge projects.';
+        } else {
+            response = 'Sorry, I did not understand. You can ask about library, sports, canteens, departments, placements, student life, or research.';
+        }
+
+        document.getElementById('chatResponse').innerText = response;
+        document.getElementById('userInput').value = '';
+    }
+
+    // Placement Pie Chart
+    const ctx = document.getElementById('placementChart').getContext('2d');
+    const placementChart = new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: ['Placed Students', 'Unplaced Students'],
+            datasets: [{
+                label: 'Placement Statistics',
+                data: [2800, 700], // Example: 2800 placed, 700 unplaced
+                backgroundColor: ['#003366', '#FF6384'],
+                borderColor: ['#ffffff', '#ffffff'],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                },
+                title: {
+                    display: true,
+                    text: 'Placement Overview'
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
